@@ -40,3 +40,25 @@ body {
 #line-legend button:hover { background: #f4f6f8; }
 #line-legend button[aria-pressed="true"] { border-color: #1f2933; background: #f4f6f8; }
 #line-legend .swatch { width: 16px; height: 3px; border-radius: 2px; }
+
+
+/* Tooltip */
+.tooltip {
+  display: none;
+  position: fixed;
+  pointer-events: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  background: white;
+  border: 1px solid #d9dfe5;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #c5ccd3;
+}
+.tooltip .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}

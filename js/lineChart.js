@@ -1,3 +1,4 @@
+import { showTooltip, hideTooltip } from "./tooltip.js";
 // The vaccines i chose to show, each with a fixed colour and a readable name
 const VACCINES = [
   { code: "DTP3",  name: "Diphtheria-tetanus-pertussis, dose 3", color: "#257de0" },
@@ -150,4 +151,65 @@ export function createLineChart(container, legendContainer, data) {
     labels.attr("opacity", d => highlighted === null || d.code === highlighted ? 1 : 0.25);
     buttons.attr("aria-pressed", d => String(d.code === highlighted));
   }
+
+
+  // hover: show the values of the year under the mouse
+  const hover = svg.append("g");
+
+  function showYear(event) {
+    // Turn the mouse position into a year
+    const mouseX = d3.pointer(event)[0];
+    let year = Math.round(x.invert(mouseX));
+    if (year < 1980) year = 1980;
+    if (year > 2025) year = 2025;
+
+    // Remove the old line and dots, then draw the new vertical line
+    hover.selectAll("*").remove();
+    hover.append("line")
+      .attr("x1", x(year))
+      .attr("x2", x(year))
+      .attr("y1", margin.top)
+      .attr("y2", height - margin.bottom)
+      .attr("stroke", "#9aa5b1");
+
+    // Start the tooltip text with the year, then add one row per vaccine
+    let html = `<strong>${year}</strong>`;
+
+    for (const vaccine of series) {
+      // If one vaccine is highlighted, skip the others
+      if (highlighted !== null && vaccine.code !== highlighted) continue;
+
+      const point = vaccine.values.find(v => v.year === year);
+      let text = "no data";
+
+      if (point.coverage !== null) {
+        text = point.coverage + "%";
+
+        hover.append("circle")
+          .attr("cx", x(year))
+          .attr("cy", y(point.coverage))
+          .attr("r", 4)
+          .attr("fill", vaccine.color);
+      }
+
+      html += `<br><span class="dot" style="background:${vaccine.color}"></span>${vaccine.code}: ${text}`;
+    }
+
+    showTooltip(event, html);
+  }
+
+  function hideYear() {
+    hover.selectAll("*").remove();
+    hideTooltip();
+  }
+
+  // mouse area: an invisible rectangle over the chart that notices the mouse.
+  svg.append("rect")
+    .attr("x", margin.left - 10)
+    .attr("y", margin.top)
+    .attr("width", width - margin.left - margin.right + 20)
+    .attr("height", height - margin.top - margin.bottom)
+    .attr("fill", "transparent")
+    .on("mousemove", showYear)
+    .on("mouseleave", hideYear);
 }
