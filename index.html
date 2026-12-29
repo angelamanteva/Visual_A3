@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WHO Regional Vaccination Coverage</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Average Vaccination Coverage by WHO Region</h1>
+    <!--<p class="subtitle">Standalone development preview — these temporary controls can later be replaced by the dashboard's shared filters.</p>-->
+
+    <section class="previewControls" aria-label="Temporary chart preview controls">
+      <div class="filterGroup">
+        <label for="vaccineFilter" class="filterTitle">Vaccine / Antigen:</label>
+        <select id="vaccineFilter"></select>
+      </div>
+
+      <div class="filterGroup">
+        <label for="yearFilter" class="filterTitle">Year:</label>
+        <select id="yearFilter"></select>
+      </div>
+
+      <div class="filterGroup regionFilterGroup">
+        <span class="filterTitle">WHO Region:</span>
+        <div class="regionDropdown" id="regionDropdown">
+          <button type="button" id="regionDropdownButton" class="dropdownButton" aria-expanded="false" aria-controls="regionDropdownMenu">
+            <span id="regionDropdownSummary">All Regions</span>
+            <span class="dropdownArrow" aria-hidden="true">▾</span>
+          </button>
+          <div id="regionDropdownMenu" class="dropdownMenu" hidden>
+            <label class="checkboxOption allOption">
+              <input type="checkbox" id="allRegions" checked />
+              <span>All Regions</span>
+            </label>
+            <div id="regionCheckboxes" class="checkboxList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filterGroup incomeFilterGroup">
+        <label for="incomeFilter" class="filterTitle">World Bank Income Group:</label>
+        <select id="incomeFilter" aria-describedby="incomeNote">
+          <option>All Groups</option>
+          <option>Low Income</option>
+          <option>Lower Middle Income</option>
+          <option>Upper Middle Income</option>
+          <option>High Income</option>
+        </select>
+        <!-- <span id="incomeNote" class="fieldNote">Not applicable to official WHO regional estimates.</span> -->
+      </div>
+    </section>
+
+    <section class="chartPanel">
+      <div id="whoRegionChart" role="img" aria-label="Horizontal bar chart showing vaccination coverage by WHO region"></div>
+    </section>
+
+    <section class="chartPanel">
+        <div class="chartHeader">
+            <h2>Countries by Vaccination Coverage</h2>
+
+            <div class="rankingControls">
+                <button id="highest10Btn" class="active">
+                    Highest 10
+                </button>
+
+                <button id="lowest10Btn">
+                    Lowest 10
+                </button>
+            </div>
+        </div>
+
+        <div id="countriesChart"></div>
+    </section>
+
+  </main>
+  <script src="js/whoRegionChart.js"></script>
+  <script src="js/countriesChart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
