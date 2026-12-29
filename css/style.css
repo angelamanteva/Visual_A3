@@ -1,0 +1,42 @@
+body {
+  margin: 24px;
+  font-family: system-ui, sans-serif;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+
+.card {
+  max-width: 900px;
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid #d9dfe5;
+  border-radius: 8px;
+}
+
+.card h2 { margin: 0; font-size: 18px; }
+.subtitle { margin: 4px 0 12px; color: #52606d; font-size: 14px; }
+
+#line-chart svg { display: block; width: 100%; height: auto; }
+#line-chart text { font-family: inherit; font-size: 12px; fill: #52606d; }
+#line-chart .grid line { stroke: #e4e8ec; }
+#line-chart .grid path { display: none; }
+
+
+/* Legend buttons above the line chart */
+#line-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#line-legend button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: #1f2933;
+  background: white;
+  border: 1px solid #d9dfe5;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#line-legend button:hover { background: #f4f6f8; }
+#line-legend button[aria-pressed="true"] { border-color: #1f2933; background: #f4f6f8; }
+#line-legend .swatch { width: 16px; height: 3px; border-radius: 2px; }
