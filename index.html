@@ -12,8 +12,12 @@
   <!-- Visual 3: temporal trends (Angela) -->
   <section class="card">
     <h2>Coverage over time</h2>
-    <p class="subtitle">Global average, 1980–2025. Hover over the chart for exact values. Click a vaccine to highlight it, click again to reset.</p>    <div id="line-legend"></div>
-    <div id="line-chart"></div>
+    <p class="subtitle">Hover for exact values. Click a vaccine to highlight it, click again to reset. Dashed line: 90% global target for 2030 (Immunization Agenda 2030).</p>
+    <label class="control">Country:
+      <select id="country-select">
+        <option value="World">World (global average)</option>
+      </select>
+    </label>    <div id="line-chart"></div>
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>

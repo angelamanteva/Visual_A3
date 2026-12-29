@@ -8,10 +8,27 @@ try {
   ]);
   console.log("Loaded:", coverage.length, "country rows,", regional.length, "average rows");
 
-// Global average, all vaccines (the chart picks the ones it shows)
-  const world = regional.filter(d => d.region === "World");
+  // Line chart: returns a function that changes the country
+  const showPlace = createLineChart("#line-chart", "#line-legend", coverage, regional);
 
-  createLineChart("#line-chart", "#line-legend", world);
+  // Country dropdown: one option per country, "World" is already in index.html
+  const countries = new Map();
+  for (const row of coverage) {
+    countries.set(row.iso3, row.country);
+  }
+
+  // Sort by name: country[0] is the code, country[1] is the name
+  const sorted = Array.from(countries).sort((a, b) => a[1].localeCompare(b[1]));
+
+  const select = d3.select("#country-select");
+  for (const country of sorted) {
+    select.append("option").attr("value", country[0]).text(country[1]);
+  }
+
+  // Runs every time the user chooses another country
+  select.on("change", () => {
+    showPlace(select.property("value"));
+  });
 } catch (error) {
   console.error(error);
   d3.select("#line-chart").text(`Problem: ${error.message}`);
